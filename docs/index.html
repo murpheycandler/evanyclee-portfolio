@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {
-      var m = localStorage.getItem('mode') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      var m = localStorage.getItem('mode') || 'day'; // pencil sketch by default
       document.documentElement.dataset.theme = m;
     })();
   </script>
