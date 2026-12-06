@@ -60,7 +60,11 @@
     /* header */
     h1 { margin: 0 0 14px; font-size: clamp(56px, 10vw, 88px); line-height: .95; font-weight: 400; letter-spacing: -0.02em; }
     .mail { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
-    header { margin-bottom: 48px; }
+    header { margin-bottom: 48px; display: flex; align-items: center; gap: 40px; }
+    header .mail { margin-bottom: 0; }
+    .headshot { width: 144px; height: 192px; border-radius: 0; object-fit: cover; flex: none; margin: 0 auto; border: 1px solid var(--rule); }
+    [data-theme="day"] .headshot { filter: grayscale(1) contrast(1.05); }
+    @media (max-width: 640px) { header { gap: 18px; } .headshot { width: 105px; height: 140px; } }
     /* soft halo so text stays readable over the skyline */
     .page p, .page h1, .page footer { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
 
@@ -122,8 +126,11 @@
     </div>
 
     <header>
-      <h1>Evan Lee</h1>
-      <p class="mail mono">evanyclee1 [at] gmail [dot] com</p>
+      <div>
+        <h1>Evan Lee</h1>
+        <p class="mail mono">evanyclee1 [at] gmail [dot] com</p>
+      </div>
+      <img class="headshot" src="images/headshot.jpg" alt="Evan Lee" width="144" height="192" />
     </header>
 
     <section id="about">
