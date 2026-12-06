@@ -3,122 +3,522 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Evan Lee's Website</title>
+  <title>Evan Lee</title>
+  <meta name="description" content="Evan Lee — Taiwanese-American freshman at Brown University working on AI safety, studying Applied Mathematics and Philosophy." />
+  <meta property="og:title" content="Evan Lee" />
+  <meta property="og:description" content="AI safety at Brown University · Applied Mathematics &amp; Philosophy." />
+  <meta property="og:url" content="https://evanyclee.net" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var m = localStorage.getItem('mode') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      document.documentElement.dataset.theme = m;
+    })();
+  </script>
   <style>
-    :root{
-      --bg1:#132c22;           /* deep pine, radial center */
-      --bg2:#0b1f16;           /* near-black green */
-      --text:#c9c2b6;          /* muted ivory-grey body text */
-      --heading:#f2efe9;       /* ivory */
-      --accent:#d4af7a;        /* champagne gold */
-      --rare:#b36b54;          /* muted rust, used sparingly */
-      --card-border:rgba(212,175,122,0.18);
+    :root, [data-theme="day"] { /* pencil sketch: black & white only */
+      --bg: #ffffff; --ink: #000000; --muted: #333333; --faint: #777777;
+      --rule: rgba(0,0,0,.2); --soft: rgba(0,0,0,.04); --accent: #000000;
     }
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
-      color: var(--text);
-      font: 20px/1.65 'EB Garamond', Georgia, 'Times New Roman', serif;
+    [data-theme="sunset"] {
+      --bg: #f6ece2; --ink: #2a1f2b; --muted: #67525f; --faint: #9a8790;
+      --rule: rgba(42,31,43,.14); --soft: rgba(42,31,43,.05); --accent: #c0432a;
     }
+    [data-theme="night"] {
+      --bg: #0b101d; --ink: #e8e4dc; --muted: #a0a8b6; --faint: #6d7686;
+      --rule: rgba(232,228,220,.11); --soft: rgba(232,228,220,.05); --accent: #f2b25c;
+    }
+    * { box-sizing: border-box; }
     body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-      box-sizing: border-box;
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 19px/1.65 'Newsreader', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      background: rgba(0,0,0,0.25);
-      border: 1px solid var(--card-border);
-      padding: 40px 44px;
-      border-radius: 14px;
-      backdrop-filter: blur(6px);
-      max-width: 680px;
+    .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    [data-theme="day"] section a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    button { font: inherit; color: inherit; }
+    #city { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .page { position: relative; z-index: 1; max-width: 740px; margin: 0 auto; padding: 36px 24px 0; }
+
+    /* top bar */
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; margin-bottom: 96px; }
+    .top .links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .top .links a, .top .links button { color: var(--ink); background: none; border: 0; padding: 0 0 2px; cursor: pointer; border-bottom: 1px solid var(--rule); }
+    .top .links a:hover, .top .links button:hover { text-decoration: none; border-bottom-color: var(--ink); }
+    .modes { display: flex; gap: 4px; }
+    .modes button { background: none; border: 0; padding: 2px 6px; cursor: pointer; color: var(--faint); font-size: 13px; }
+    .modes button:hover { color: var(--ink); }
+    .modes button[aria-pressed="true"] { color: var(--ink); }
+    .modes button[aria-pressed="true"]::before { content: "["; color: var(--accent); }
+    .modes button[aria-pressed="true"]::after { content: "]"; color: var(--accent); }
+
+    /* header */
+    h1 { margin: 0 0 14px; font-size: clamp(56px, 10vw, 88px); line-height: .95; font-weight: 400; letter-spacing: -0.02em; }
+    .mail { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
+    header { margin-bottom: 48px; }
+    /* soft halo so text stays readable over the skyline */
+    .page p, .page h1, .page footer { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
+
+    section { padding: 30px 0; border-top: 1px solid var(--rule); }
+    h2 { margin: 6px 0 0; font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+
+    footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 0; border-top: 1px solid var(--rule); font-size: 12px; color: var(--faint); }
+    .space { height: 42vh; }
+
+    /* skyline tooltip */
+    #tip {
+      position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .15s;
+      background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px;
+      font: 11.5px/1.5 'JetBrains Mono', monospace; color: var(--muted); white-space: nowrap;
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,.35);
     }
-    .eyebrow {
-      margin: 0 0 22px;
-      font-size: 18px;
-      letter-spacing: 0.2px;
-      color: var(--accent);
-      font-style: italic;
-      font-weight: 500;
+    #tip.show { opacity: 1; }
+    #tip b { display: block; font: 600 16px/1.3 'Newsreader', Georgia, serif; color: var(--ink); }
+    #tip i { display: block; font-style: normal; color: var(--accent); }
+
+    #toast {
+      position: fixed; left: 50%; top: 24px; transform: translate(-50%, -8px); opacity: 0; z-index: 10;
+      background: var(--ink); color: var(--bg); font: 12px 'JetBrains Mono', monospace; padding: 8px 14px; border-radius: 999px;
+      transition: opacity .2s, transform .2s; pointer-events: none;
     }
-    .email {
-      margin: 0 0 28px;
-      font-size: 17px;
-      color: var(--text);
-      letter-spacing: 0.2px;
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 640px) {
+      .top { margin-bottom: 64px; }
     }
-    p.bio {
-      margin: 0 0 18px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    p.bio:last-of-type { margin-bottom: 28px; }
-    .photo {
-      margin: 0 0 22px;
-    }
-    .photo img {
-      display: block;
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-    }
-    .photo figcaption {
-      margin-top: 8px;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--accent);
-      text-align: center;
-    }
-    .name {
-      margin: 0 0 14px;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      color: var(--heading);
-    }
-    .links a {
-      color: var(--accent);
-      text-decoration: none;
-      margin-right: 16px;
-      font-size: 17px;
-      white-space: nowrap;
-      opacity: 0.9;
-    }
-    .links a:hover { text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
-    .links a:last-child { margin-right: 0; }
+    /* star cursor */
+    @media (pointer: fine) { body.star-cursor, body.star-cursor * { cursor: none !important; } }
+    #star { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; color: var(--accent); font-size: 18px; line-height: 1; opacity: 0; transition: transform .08s ease-out, opacity .2s; text-shadow: 0 0 6px var(--bg); }
+    .spark { position: fixed; z-index: 99; pointer-events: none; color: var(--accent); line-height: 1; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="card">
-    <p class="eyebrow">welcome to my corner of the internet</p>
-    <p class="email">evanyclee1 [at] gmail [dot] com</p>
+  <canvas id="city" aria-hidden="true"></canvas>
 
-    <p class="bio">hey! im evan, and i like to learn. most broadly, im interested in ethics, culture, and machine learning. because of lincoln-douglas debate, ive thought deeply about hegel's dialectics; because of my taiwanese heritage, ive mulled over what it means to be 'taiwanese'; because i care about making the world a better place, im pursuing a career in safety research. i find nodes very fascinating to think about as well.</p>
-
-    <p class="bio">i enjoy bouldering, urban exploring, and watching beautiful sunsets.</p>
-
-    <figure class="photo">
-      <img src="goat-selfie.jpeg" alt="Evan next to a shaggy, curly-haired goat with a similar expression" />
-      <figcaption>i like animals as well</figcaption>
-    </figure>
-
-    <p class="bio">i find interest in red-teaming (personal joy) and compute verification (impact). recently, i elicited real privilege escalation actions against a live system through direct prompt injection on opus 5. i also found a sandbox escape in LiteLLM 1.83.6's guardrail system, bypassing a regex denylist via traceback frame globals to reach unrestricted module namespace.</p>
-    <p class="bio">i want to learn more about your worldview!</p>
-
-    <p class="name">evanyclee</p>
-    <div class="links">
-      <a href="mailto:evanyclee1@gmail.com">email</a>
-      <a href="https://substack.com/@evanyclee" rel="noreferrer">substack</a>
-      <a href="resume.pdf" rel="noreferrer">resumé</a>
-      <a href="https://www.linkedin.com/in/evan-l-15b0072a2/" rel="noreferrer">linkedin</a>
-      <a href="https://github.com/murpheycandler" rel="noreferrer">github</a>
+  <div class="page">
+    <div class="top mono">
+      <nav class="links" aria-label="links">
+        <a href="https://substack.com/@evanyclee" rel="noreferrer">Writing ↗</a>
+        <a href="https://github.com/murpheycandler" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/evan-l-15b0072a2/" rel="noreferrer">LinkedIn ↗</a>
+        <button data-copy>Email</button>
+        <!-- <a href="resume.pdf">Resume</a>  add docs/resume.pdf, then uncomment -->
+      </nav>
+      <div class="modes" role="group" aria-label="Time of day">
+        <button data-mode="day">day</button>
+        <button data-mode="sunset">sunset</button>
+        <button data-mode="night">night</button>
+      </div>
     </div>
+
+    <header>
+      <h1>Evan Lee</h1>
+      <p class="mail mono">evanyclee1 [at] gmail [dot] com</p>
+    </header>
+
+    <section id="about">
+      <div>
+        <p>I am a Taiwanese-American freshman at Brown University who studies Applied Mathematics and Philosophy. I call Atlanta, Georgia my home, and I went to high school at The Lovett School as one of two East Asians in my graduating class.</p>
+        <p>I am interested in AI safety and quantifying the unquantifiable. At school, I am taking courses on Number Theory, Graph Theory, Probability, Statistics, Linear Algebra, Multivariable Calculus, and Differential Equations. I take everything Satisfactory/No Credit because I genuinely want to spend as much time working on AI safety as I possibly can. As I see it today, organizing for Brown’s AI Safety Team (<a href="https://baist.ai" rel="noreferrer">baist.ai</a>) is where I can be most useful. That said, I’m open to doing more beyond BAIST. Outside of school, I enjoy playing poker, snowboarding, and rock climbing; I am also very interested in massage reflexology.</p>
+        <p>In high school, I thought deeply about ethics and culture. Somewhere along my time as a competitive Lincoln-Douglas debater, I encountered Hegel’s famous dialectics. The idea that truth is created via human interaction now serves as my main worldview.</p>
+        <p>Before I knew AI safety existed, I led the production of a cultural documentary titled <em>8 to 88 Formosa</em>, wherein my friend and I traveled around Taiwan to interview over twenty Taiwanese people’s life stories. I also co-founded The ABTaiwan Project, wherein we documented the stories of over a dozen Taiwanese Americans, attempting to figure out what being Taiwanese-American really meant.</p>
+        <p>Nowadays, I think almost exclusively about AI safety. I have experience in the technical world, where I jailbroke a frontier model and elicited real privilege escalations. In the policy world, I volunteered in a coordinated effort for this year’s midterm elections. In the generalist world, I lead strategy and teach a fundamentals AI safety fellowship for BAIST.</p>
+        <p>Some people who’ve influenced my view on AI safety: Rowan Wang, Garrett Xu, and Jaeho Lee.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div>
+        <p>I want to learn more about your worldview! <a href="#" data-copy>Copy my email</a>.</p>
+      </div>
+    </section>
+
+    <footer class="mono"><span>© 2026 Evan Lee · Atlanta, GA</span><span>hover the skyline · click a building to flip its lights</span></footer>
+    <div class="space"></div>
   </div>
+
+  <div id="tip" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite">email copied ✓</div>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const root = document.documentElement;
+
+    /* ---------------- page bits ---------------- */
+    const toast = $('#toast'); let tt;
+    $$('[data-copy]').forEach(b => b.addEventListener('click', async e => {
+      e.preventDefault();
+      try { await navigator.clipboard.writeText('evanyclee1@gmail.com'); }
+      catch { location.href = 'mailto:evanyclee1@gmail.com'; return; }
+      toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1600);
+    }));
+
+    /* ---------------- Atlanta skyline ---------------- */
+    const cv = $('#city'), ctx = cv.getContext('2d'), tip = $('#tip');
+    let W, H, D, S, sc, base, farS, farB, fillS, fillB, marks, treeS, stars, lanes, all, sketch = null;
+    let plane = null, nextPlane = performance.now() + 5000, wheelA = 0, wheelV = 0.12;
+    let mx = -1, my = -1, pmx = 0.5, hovered = null, accent = '#000', last = performance.now(), lastW = 0, lastH = 0;
+
+    const MODES = {
+      day:    { sketch: true },
+      sunset: { sky: ['#f6ece2', '#f2b893'], sun: 'rgba(255,208,150,.9)', far: 'rgba(176,100,124,.20)', mid: 'rgba(104,58,96,.32)', hi: 'rgba(104,58,96,.48)', tree: 'rgba(80,45,75,.34)', road: 'rgba(80,45,75,.28)', win: '255,214,150', winA: .6, car: ['rgba(255,246,228,.95)', 'rgba(230,64,54,.9)'], wheel: 'rgba(104,58,96,.5)', plane: 'rgba(80,45,75,.6)' },
+      night:  { sky: ['#0b101d', '#19243f'], far: '#131b2f', mid: '#1a243e', hi: '#26324f', tree: '#0d1426', road: '#0d1426', win: '255,212,140', winA: .85, car: ['rgba(255,250,235,.95)', 'rgba(255,72,60,.9)'], wheel: 'rgba(170,190,230,.5)', plane: null, stars: true },
+    };
+
+    const mkRng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+    let r = mkRng(7);
+
+    // a Shape keeps both a Path2D (fill / hit-testing) and raw polygons (for the pencil sketch)
+    class Shape {
+      constructor() { this.path = new Path2D(); this.polys = []; this.circles = []; }
+      rect(x, y, w, h) { this.path.rect(x, y, w, h); this.polys.push([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]); }
+      poly(pts) { this.path.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) this.path.lineTo(...pts[i]); this.path.closePath(); this.polys.push(pts); }
+      circle(x, y, rr) { this.path.moveTo(x + rr, y); this.path.arc(x, y, rr, 0, 7); this.circles.push([x, y, rr]); }
+    }
+    const tri = (s, a, b, c, d, e, f) => s.poly([[a, b], [c, d], [e, f]]);
+
+    function windows(b, x, y, w, h, dens) {
+      const dx = 6 * sc, dy = 7 * sc, cols = Math.max(1, Math.floor((w - 4 * sc) / dx)), rows = Math.max(1, Math.floor((h - 10 * sc) / dy));
+      b.win = { x: x + (w - cols * dx) / 2 + dx * 0.28, y: y + 7 * sc, cols, rows, dx, dy, ww: dx * 0.44, wh: dy * 0.5,
+        lit: Uint8Array.from({ length: cols * rows }, () => r() < dens ? 1 : 0) };
+      b.on = true; b.sw = -1e9;
+      return b;
+    }
+
+    // landmark silhouettes (stylized)
+    const L = {
+      boa(cx) { const h = S * 0.98, w = 44 * sc, s = new Shape(), bh = h * 0.8;
+        s.rect(cx - w / 2, base - bh, w, bh); s.rect(cx - w * 0.4, base - h * 0.84, w * 0.8, h * 0.04 + 1);
+        s.poly([[cx - w * 0.4, base - h * 0.84], [cx, base - h * 0.95], [cx + w * 0.4, base - h * 0.84]]); s.rect(cx - 1, base - h, 2, h * 0.07);
+        return windows({ name: 'Bank of America Plaza', fact: "1,023 ft · Atlanta's tallest", shape: s, path: s.path, cx, x0: cx - w / 2, x1: cx + w / 2, top: base - h }, cx - w / 2, base - bh, w, bh, .4); },
+      truist(cx) { const h = S * 0.8, w = 48 * sc, s = new Shape(), bh = h * 0.78, k = 8 * sc;
+        s.rect(cx - w / 2, base - bh, w, bh); s.rect(cx - w * 0.4, base - h * 0.86, w * 0.8, h * 0.08 + 1); s.rect(cx - w * 0.26, base - h * 0.93, w * 0.52, h * 0.07 + 1);
+        tri(s, cx - w * 0.26, base - h * 0.93, cx, base - h, cx + w * 0.26, base - h * 0.93);
+        for (const [x, y] of [[cx - w / 2, base - bh], [cx + w / 2, base - bh], [cx - w * 0.4, base - h * 0.86], [cx + w * 0.4, base - h * 0.86]]) tri(s, x - 2 * sc, y, x, y - k, x + 2 * sc, y);
+        return windows({ name: 'Truist Plaza', fact: '871 ft · tiered gothic crown', shape: s, path: s.path, cx, x0: cx - w / 2, x1: cx + w / 2, top: base - h }, cx - w / 2, base - bh, w, bh, .35); },
+      oac(cx) { const h = S * 0.76, w = 38 * sc, s = new Shape(), bh = h * 0.8, k = 10 * sc;
+        s.rect(cx - w / 2, base - bh, w, bh); tri(s, cx - w / 2, base - bh, cx, base - h, cx + w / 2, base - bh);
+        for (const x of [cx - w / 2, cx + w / 2]) tri(s, x - 2 * sc, base - bh, x, base - bh - k, x + 2 * sc, base - bh);
+        return windows({ name: 'One Atlantic Center', fact: '820 ft · copper pyramid roof', shape: s, path: s.path, cx, x0: cx - w / 2, x1: cx + w / 2, top: base - h }, cx - w / 2, base - bh, w, bh, .35); },
+      westin(cx) { const h = S * 0.62, w = 32 * sc, s = new Shape(), bh = h * 0.9;
+        s.rect(cx - w / 2, base - bh, w, bh); s.rect(cx - w * 0.56, base - h * 0.97, w * 1.12, h * 0.07); s.rect(cx - w * 0.3, base - h, w * 0.6, h * 0.03 + 1);
+        return windows({ name: 'Westin Peachtree Plaza', fact: '723 ft · glass cylinder', shape: s, path: s.path, cx, x0: cx - w * 0.56, x1: cx + w * 0.56, top: base - h }, cx - w / 2, base - bh, w, bh, .4); },
+      p191(cx) { const h = S * 0.68, w = 44 * sc, s = new Shape(), bh = h * 0.86, cw = w * 0.3, k = 6 * sc;
+        s.rect(cx - w / 2, base - bh, w, bh);
+        for (const x of [cx - w / 2, cx + w / 2 - cw]) { s.rect(x, base - h, cw, h * 0.14 + 1); tri(s, x, base - h, x + cw / 2, base - h - k, x + cw, base - h); }
+        return windows({ name: '191 Peachtree Tower', fact: '770 ft · twin crowns', shape: s, path: s.path, cx, x0: cx - w / 2, x1: cx + w / 2, top: base - h - k }, cx - w / 2, base - bh, w, bh, .35); },
+      gp(cx) { const h = S * 0.56, w = 48 * sc, s = new Shape(), x0 = cx - w / 2, pts = [[x0, base], [x0, base - h]];
+        for (let i = 1; i <= 5; i++) { const xi = x0 + w * i / 5; pts.push([xi, base - h * (1 - (i - 1) * 0.08)]); if (i < 5) pts.push([xi, base - h * (1 - i * 0.08)]); }
+        pts.push([x0 + w, base]); s.poly(pts);
+        return windows({ name: 'Georgia-Pacific Tower', fact: '697 ft · stepped pink granite', shape: s, path: s.path, cx, x0, x1: x0 + w, top: base - h }, x0, base - h * 0.68, w, h * 0.68, .35); },
+      stadium(cx) { const w = 170 * sc, h = S * 0.17, x0 = cx - w / 2, s = new Shape();
+        s.poly([[x0, base], [x0 + 10 * sc, base - h * 0.6], [x0 + w * 0.3, base - h], [x0 + w * 0.55, base - h * 0.8], [x0 + w * 0.8, base - h * 0.98], [x0 + w, base - h * 0.5], [x0 + w, base]]);
+        return { name: 'Mercedes-Benz Stadium', fact: 'home of the Falcons · pinwheel roof', shape: s, path: s.path, cx, x0, x1: x0 + w, top: base - h }; },
+      wheel(cx) { const rr = S * 0.12, cy = base - rr - 8 * sc, s = new Shape();
+        tri(s, cx - rr * 0.45, base, cx, cy, cx + rr * 0.45, base);
+        return { name: 'SkyView Atlanta', fact: 'Ferris wheel · Centennial Olympic Park', wheel: true, shape: s, path: s.path, cx, cy, rr, x0: cx - rr, x1: cx + rr, top: cy - rr,
+          hit: (x, y) => Math.hypot(x - cx, y - cy) < rr + 4 }; },
+    };
+
+    function build() {
+      r = mkRng(7);
+      const narrow = W < 720;
+      sc = Math.max(0.55, Math.min(1.1, W / 1440));
+      S = Math.min(H * 0.34, 320) * (narrow ? 0.85 : 1);
+      base = H - 12;
+
+      farS = new Shape(); farB = [];
+      for (let x = -10; x < W; x += (14 + r() * 22) * sc) {
+        const w = (12 + r() * 22) * sc, h = S * (0.12 + r() * 0.3);
+        farS.rect(x, base - h, w, h);
+        if (r() < 0.2) farS.rect(x + w / 2 - 0.6, base - h - 8 * sc, 1.2, 8 * sc);
+        farB.push(windows({}, x, base - h, w, h, 0.16));
+      }
+
+      const spec = [['stadium', .14], ['wheel', .27], ['gp', .37], ['westin', .45], ['truist', .53], ['boa', .62], ['p191', .7], ['oac', .83]];
+      marks = spec.map(([k, f]) => L[k](W * f));
+
+      fillS = new Shape(); fillB = [];
+      for (let x = -10; x < W; x += (20 + r() * 26) * sc) {
+        const w = (16 + r() * 20) * sc, h = S * (0.14 + r() * 0.32);
+        if (marks.some(m => x + w > m.x0 - 4 && x < m.x1 + 4)) continue;
+        fillS.rect(x, base - h, w, h);
+        if (r() < 0.25) tri(fillS, x, base - h, x + w / 2, base - h - 9 * sc, x + w, base - h);
+        fillB.push(windows({}, x, base - h, w, h, 0.28));
+      }
+
+      treeS = new Shape();
+      for (let x = -10; x < W + 10; x += 7 * sc) { const rr = (5 + r() * 6) * sc; treeS.circle(x, base - rr * 0.4, rr); }
+
+      stars = Array.from({ length: 110 }, () => [r() * W, r() * (base - S * 1.1), r() * 1.1 + 0.3]);
+      lanes = [{ y: base + 3.5, dir: 1 }, { y: base + 8, dir: -1 }].map(l => ({ ...l, cars: Array.from({ length: Math.round(W / 60) }, () => ({ x: r() * W, v: 30 + r() * 45 })) }));
+      all = [...farB, ...fillB, ...marks.filter(m => m.win)];
+      sketch = null; // re-render the pencil layers lazily
+    }
+
+    /* ---------- pencil sketch (day mode): black & white only ---------- */
+    function wobble(c, x1, y1, x2, y2, rough, rnd) {
+      const len = Math.hypot(x2 - x1, y2 - y1); if (!len) return;
+      const n = Math.max(1, Math.round(len / 16)), nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+      // slight overshoot at both ends, like a quick pencil stroke
+      const ox = (x2 - x1) / len * rough * 0.8, oy = (y2 - y1) / len * rough * 0.8;
+      c.moveTo(x1 - ox + (rnd() - .5) * rough, y1 - oy + (rnd() - .5) * rough);
+      for (let i = 1; i <= n; i++) {
+        const t = i / n, o = i < n ? (rnd() - .5) * rough : 0, end = i === n;
+        c.lineTo(x1 + (x2 - x1) * t + nx * o + (end ? ox : 0), y1 + (y2 - y1) * t + ny * o + (end ? oy : 0));
+      }
+    }
+    function sketchShape(c, shape, { rough = 1.4, width = 1, alpha = 1, passes = 2, hatch = 0, cross = false, seed = 1 } = {}) {
+      const rnd = mkRng(seed * 7919 + 13);
+      c.strokeStyle = `rgba(0,0,0,${alpha})`; c.lineWidth = width; c.lineCap = 'round'; c.lineJoin = 'round';
+      for (let p = 0; p < passes; p++) {
+        c.beginPath();
+        for (const poly of shape.polys) for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; wobble(c, a[0], a[1], b[0], b[1], rough, rnd); }
+        for (const [x, y, rr] of shape.circles) {
+          const k = 14, j = rnd() * 6.3;
+          for (let i = 0; i <= k; i++) { const a = j + i / k * 6.6, q = rr * (0.9 + rnd() * 0.2); i ? c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : c.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+        }
+        c.stroke();
+      }
+      if (!hatch) return;
+      c.lineWidth = width * 0.6; c.strokeStyle = `rgba(0,0,0,${alpha * 0.6})`;
+      for (const poly of shape.polys) {
+        const xs = poly.map(q => q[0]), ys = poly.map(q => q[1]);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), bw = x1 - x0, bh = y1 - y0;
+        if (bw < 5 || bh < 5) continue;
+        c.save();
+        c.beginPath(); poly.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.clip();
+        if (!cross) { c.beginPath(); c.rect(x0 + bw * 0.58, y0, bw, bh); c.clip(); } // shade the right side only
+        c.beginPath();
+        for (let k = x0 - bh; k < x1; k += hatch) { c.moveTo(k + (rnd() - .5), y1); c.lineTo(k + bh + (rnd() - .5), y0); }
+        if (cross) for (let k = x0; k < x1 + bh; k += hatch) { c.moveTo(k, y1); c.lineTo(k - bh, y0); }
+        c.stroke(); c.restore();
+      }
+    }
+    function sketchWindows(c, b, alpha) {
+      const w = b.win; if (!w) return;
+      c.strokeStyle = `rgba(0,0,0,${alpha})`; c.lineWidth = 0.6; c.beginPath();
+      for (let row = 0; row < w.rows; row++) for (let k = 0; k < w.cols; k++) if (w.lit[row * w.cols + k]) c.rect(w.x + k * w.dx, w.y + row * w.dy, w.ww, w.wh);
+      c.stroke();
+    }
+    function layer(fn) {
+      const cnv = document.createElement('canvas'); cnv.width = W * D; cnv.height = H * D;
+      const c = cnv.getContext('2d'); c.setTransform(D, 0, 0, D, 0, 0); fn(c); return cnv;
+    }
+    function renderSketch() {
+      sketch = {
+        far: layer(c => sketchShape(c, farS, { rough: 1.2, width: 0.7, alpha: 0.28, passes: 1, hatch: 7, seed: 2 })),
+        mid: layer(c => {
+          sketchShape(c, fillS, { rough: 1.4, width: 0.8, alpha: 0.6, hatch: 5, seed: 3 });
+          for (const b of fillB) sketchWindows(c, b, 0.25);
+          marks.forEach((m, i) => {
+            if (m.wheel) { sketchShape(c, m.shape, { width: 0.9, alpha: 0.9, seed: 40 + i }); return; }
+            sketchShape(c, m.shape, { rough: 1.3, width: 1, alpha: 0.95, hatch: 4, seed: 40 + i });
+            sketchWindows(c, m, 0.4);
+          });
+        }),
+        tree: layer(c => sketchShape(c, treeS, { rough: 1, width: 0.7, alpha: 0.5, passes: 1, seed: 5 })),
+      };
+    }
+
+    function drawWindows(b, c, now, alpha) {
+      const w = b.win; if (!w || !c.win) return;
+      ctx.fillStyle = `rgba(${c.win},${c.winA * alpha})`;
+      const t = now - b.sw;
+      for (let row = 0; row < w.rows; row++) {
+        const vis = b.on ? t > (w.rows - 1 - row) * 28 : t < row * 28;
+        if (!vis) continue;
+        for (let k = 0; k < w.cols; k++) if (w.lit[row * w.cols + k]) ctx.fillRect(w.x + k * w.dx, w.y + row * w.dy, w.ww, w.wh);
+      }
+    }
+    function drawWheel(m, stroke, dot) {
+      ctx.strokeStyle = stroke; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(m.cx, m.cy, m.rr, 0, 7); ctx.stroke();
+      ctx.beginPath();
+      for (let i = 0; i < 12; i++) { const a = wheelA + i * Math.PI / 6; ctx.moveTo(m.cx, m.cy); ctx.lineTo(m.cx + Math.cos(a) * m.rr, m.cy + Math.sin(a) * m.rr); }
+      ctx.lineWidth = 0.6; ctx.stroke();
+      ctx.fillStyle = dot;
+      for (let i = 0; i < 12; i++) { const a = wheelA + i * Math.PI / 6; ctx.fillRect(m.cx + Math.cos(a) * m.rr - 1.5, m.cy + Math.sin(a) * m.rr - 1, 3, 3); }
+    }
+
+    function draw(now = performance.now()) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const c = MODES[root.dataset.theme] || MODES.day;
+      ctx.setTransform(D, 0, 0, D, 0, 0);
+      if (!reduce) pmx += ((mx < 0 ? 0.5 : mx / W) - pmx) * 0.05;
+      const off = k => (pmx - 0.5) * -k;
+      wheelA += wheelV * dt * (reduce ? 0 : 1); wheelV += (0.12 - wheelV) * 0.01;
+
+      // background sky
+      if (c.sketch) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+      else {
+        const g = ctx.createLinearGradient(0, 0, 0, base);
+        g.addColorStop(0, c.sky[0]); g.addColorStop(0.5, c.sky[0]); g.addColorStop(1, c.sky[1]);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        if (c.stars) { ctx.fillStyle = 'rgba(255,250,235,.7)'; for (const [x, y, s] of stars) ctx.fillRect(x, y, s, s); }
+        if (c.sun) { ctx.fillStyle = c.sun; ctx.beginPath(); ctx.arc(W * 0.5, base - S * 0.42, S * 0.2, 0, 7); ctx.fill(); }
+      }
+
+      // plane on approach to ATL
+      if (!reduce) {
+        if (!plane && now > nextPlane) plane = { x: -30, y: H * (0.08 + Math.random() * 0.18), v: 38 + Math.random() * 20 };
+        if (plane) {
+          plane.x += plane.v * dt; plane.y += plane.v * dt * 0.04;
+          if (c.sketch) { ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(plane.x - 6, plane.y); ctx.lineTo(plane.x + 6, plane.y + 0.5); ctx.moveTo(plane.x - 1, plane.y - 3); ctx.lineTo(plane.x + 1, plane.y + 4); ctx.stroke(); }
+          else if (c.plane) { ctx.fillStyle = c.plane; ctx.fillRect(plane.x - 5, plane.y, 10, 1.5); ctx.fillRect(plane.x - 1, plane.y - 2.5, 2, 6.5); }
+          else { ctx.fillStyle = 'rgba(255,80,70,.9)'; ctx.fillRect(plane.x, plane.y, 2, 2); if (now % 1200 < 120) { ctx.fillStyle = '#fff'; ctx.fillRect(plane.x + 4, plane.y - 0.5, 2.5, 2.5); } }
+          if (plane.x > W + 30) { plane = null; nextPlane = now + 15000 + Math.random() * 20000; }
+        }
+      }
+
+      if (c.sketch) {
+        if (!sketch) renderSketch();
+        ctx.drawImage(sketch.far, off(8), 0, W, H);
+        ctx.save(); ctx.translate(off(16), 0);
+        ctx.drawImage(sketch.mid, 0, 0, W, H);
+        for (const m of marks) if (m.wheel) drawWheel(m, 'rgba(0,0,0,.85)', '#000');
+        if (hovered && !hovered.wheel) sketchShape(ctx, hovered.shape, { rough: 1.3, width: 2, alpha: 1, passes: 1, seed: 40 + marks.indexOf(hovered) });
+        ctx.restore();
+        ctx.drawImage(sketch.tree, off(24), 0, W, H);
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(0, base + 0.5); ctx.lineTo(W, base + 0.5); ctx.moveTo(0, H - 0.5); ctx.lineTo(W, H - 0.5); ctx.stroke();
+        ctx.fillStyle = '#000';
+        for (const lane of lanes) for (const car of lane.cars) {
+          if (!reduce) { car.x += lane.dir * car.v * dt; if (car.x > W + 10) car.x = -10; if (car.x < -10) car.x = W + 10; }
+          ctx.fillRect(car.x - 3, lane.y - 0.6, 6, 1.2);
+        }
+      } else {
+        ctx.save(); ctx.translate(off(8), 0);
+        ctx.fillStyle = c.far; ctx.fill(farS.path);
+        for (const b of farB) drawWindows(b, c, now, 0.35);
+        ctx.restore();
+
+        ctx.save(); ctx.translate(off(16), 0);
+        ctx.fillStyle = c.mid; ctx.fill(fillS.path);
+        for (const b of fillB) drawWindows(b, c, now, 0.8);
+        for (const m of marks) {
+          ctx.fillStyle = m === hovered ? c.hi : c.mid;
+          ctx.fill(m.path);
+          if (m.wheel) { drawWheel(m, m === hovered ? accent : c.wheel, `rgba(${c.win},${c.winA})`); continue; }
+          drawWindows(m, c, now, 1);
+          if (m === hovered) { ctx.strokeStyle = accent; ctx.lineWidth = 1.2; ctx.stroke(m.path); }
+        }
+        ctx.restore();
+
+        ctx.save(); ctx.translate(off(24), 0); ctx.fillStyle = c.tree; ctx.fill(treeS.path); ctx.restore();
+
+        ctx.fillStyle = c.road; ctx.fillRect(0, base, W, H - base);
+        for (const lane of lanes) {
+          ctx.fillStyle = c.car[lane.dir > 0 ? 0 : 1];
+          for (const car of lane.cars) {
+            if (!reduce) { car.x += lane.dir * car.v * dt; if (car.x > W + 10) car.x = -10; if (car.x < -10) car.x = W + 10; }
+            ctx.fillRect(car.x, lane.y - 0.8, 2.4, 1.6);
+          }
+        }
+        // people working late
+        if (!reduce && Math.random() < 0.15) { const b = all[Math.random() * all.length | 0]; if (b.win) { const i = Math.random() * b.win.lit.length | 0; b.win.lit[i] ^= 1; } }
+      }
+
+      if (hovered) tip.style.transform = `translate(${hovered.cx + off(16)}px, ${hovered.top - 10}px) translate(-50%, -100%)`;
+    }
+
+    function updateHover() {
+      let h = null;
+      if (mx >= 0 && my > base - S * 1.1 && my < base) {
+        const el = document.elementFromPoint(mx, my);
+        if (!el || !el.closest('p, h1, a, button, .top, footer')) {
+          const x = mx - (pmx - 0.5) * -16;
+          ctx.save(); ctx.setTransform(D, 0, 0, D, 0, 0);
+          for (let i = marks.length - 1; i >= 0; i--) {
+            const m = marks[i];
+            if (m.hit ? m.hit(x, my) : ctx.isPointInPath(m.path, x * D, my * D)) { h = m; break; }
+          }
+          ctx.restore();
+        }
+      }
+      if (h !== hovered) {
+        hovered = h;
+        if (h) {
+          const lit = (MODES[root.dataset.theme] || {}).win;
+          const hint = h.wheel ? 'click to give it a spin' : (h.win && lit ? 'click to flip the lights' : '');
+          tip.innerHTML = `<b>${h.name}</b>${h.fact}${hint ? `<i>${hint}</i>` : ''}`;
+        }
+        tip.classList.toggle('show', !!h);
+        if (reduce) draw();
+      }
+    }
+
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; updateHover(); }, { passive: true });
+    addEventListener('scroll', updateHover, { passive: true });
+    document.addEventListener('pointerleave', () => { mx = -1; updateHover(); });
+    addEventListener('click', e => {
+      mx = e.clientX; my = e.clientY; updateHover();
+      if (!hovered) return;
+      if (hovered.wheel) wheelV = 1.6;
+      else if (hovered.win) { hovered.on = !hovered.on; hovered.sw = performance.now(); }
+      if (reduce) draw();
+    });
+
+    // time of day
+    const modeBtns = $$('.modes button');
+    function setMode(m) {
+      root.dataset.theme = m; localStorage.setItem('mode', m);
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+      accent = getComputedStyle(root).getPropertyValue('--accent').trim();
+      if (reduce) draw();
+    }
+    modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    function resize() {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;
+      lastW = innerWidth; lastH = innerHeight;
+      D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = W * D; cv.height = H * D;
+      build(); draw();
+    }
+    addEventListener('resize', resize);
+    resize();
+    setMode(root.dataset.theme);
+    if (!reduce) (function loop(now) { draw(now); requestAnimationFrame(loop); })(performance.now());
+
+    /* ---------------- star cursor ---------------- */
+    if (matchMedia('(pointer: fine)').matches) {
+      document.body.classList.add('star-cursor');
+      const star = document.createElement('div'); star.id = 'star'; star.textContent = '✦'; star.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(star);
+      let lastTrail = 0;
+      const spark = (x, y, dx, dy, size) => {
+        const s = document.createElement('div'); s.className = 'spark'; s.textContent = '✦'; s.setAttribute('aria-hidden', 'true');
+        s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.fontSize = size + 'px';
+        document.body.appendChild(s);
+        s.animate([{ opacity: 0.8, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)` }],
+          { duration: 900, easing: 'ease-out' }).onfinish = () => s.remove();
+      };
+      addEventListener('pointermove', e => {
+        const big = !!(e.target.closest && e.target.closest('a, button')) || !!hovered;
+        star.style.opacity = 1;
+        star.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(${big ? 1.5 : 1}) rotate(${big ? 45 : 0}deg)`;
+        const now = performance.now();
+        if (!reduce && now - lastTrail > 45) { lastTrail = now; spark(e.clientX, e.clientY, (Math.random() - .5) * 10, 6 + Math.random() * 8, 8 + Math.random() * 5); }
+      }, { passive: true });
+      addEventListener('pointerdown', e => {
+        if (reduce) return;
+        for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; spark(e.clientX, e.clientY, Math.cos(a) * 22, Math.sin(a) * 22, 9); }
+      });
+      document.addEventListener('pointerleave', () => star.style.opacity = 0);
+    }
+  })();
+  </script>
 </body>
 </html>
